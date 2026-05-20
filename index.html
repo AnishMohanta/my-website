@@ -530,6 +530,7 @@
   </style>
 </head>
 <body>
+<script>history.scrollRestoration="manual";window.scrollTo(0,0);</script>
 
 <!-- NAV -->
 <nav>
@@ -883,9 +884,12 @@
 </footer>
 
 <script>
-  // Force scroll to top on load
-  window.scrollTo(0, 0);
+  // Force scroll to top on every load (including shared links & cache)
   history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  window.addEventListener("pageshow", function(e) {
+    window.scrollTo(0, 0);
+  });
 
   // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
