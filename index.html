@@ -883,6 +883,10 @@
 </footer>
 
 <script>
+  // Force scroll to top on load
+  window.scrollTo(0, 0);
+  history.scrollRestoration = "manual";
+
   // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
