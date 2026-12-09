@@ -593,15 +593,15 @@
       </div>
       <div class="stat-card">
         <div class="stat-num">6</div>
-        <div class="stat-label">Projects Shipped</div>
+        <div class="stat-label">Project Count</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">8.89</div>
         <div class="stat-label">B.Tech GPA</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">2+</div>
-        <div class="stat-label">Platforms (iOS & Android)</div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Platforms (iOS, Android & Web)</div>
       </div>
     </div>
   </div>
@@ -682,10 +682,14 @@
         <div class="exp-role">Associate Software Engineer</div>
         <div class="exp-company">Utkal Labs</div>
       </div>
-      <div class="exp-badge">Present · 1 Year</div>
+      <div class="exp-badge">Full-time · 1 Year</div>
+    </div>
+    <div style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem;">
+      <div><span style="color:var(--text)">Associate Software Engineer</span> &nbsp;·&nbsp; Mar 2026 – Nov 2026</div>
+      <div><span style="color:var(--text)">Trainee Software Engineer</span> &nbsp;·&nbsp; Dec 2025 – Feb 2026</div>
     </div>
     <p class="exp-desc">
-      Building and maintaining production-grade React Native and React applications for live client projects. Responsible for architecture decisions, performance optimization across Android &amp; iOS, authentication flows, Firebase integrations, and reusable component systems — all within an Agile team closely collaborating with design, backend, and QA.
+      Worked on live client projects building and maintaining production-grade React Native and React applications. Hands-on with Redux, RTK Query, Firebase, analytics integration, API integration, authentication flows, performance optimization across Android &amp; iOS, and reusable component architecture — in an Agile environment, closely collaborating with design, backend, and QA teams.
     </p>
     <div class="exp-tags">
       <span class="chip">React Native</span>
@@ -694,7 +698,25 @@
       <span class="chip">RTK Query</span>
       <span class="chip green">Firebase</span>
       <span class="chip green">Analytics</span>
+      <span class="chip orange">API Integration</span>
+      <span class="chip orange">Authentication</span>
+    </div>
+  </div>
 
+  <div class="exp-card reveal" style="margin-top:1.5rem;">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Intern</div>
+        <div class="exp-company">Utkal Labs</div>
+      </div>
+      <div class="exp-badge">Internship · 4 Months</div>
+    </div>
+    <div style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem;">
+      <div><span style="color:var(--text)">Intern</span> &nbsp;·&nbsp; Aug 2025 – Nov 2025</div>
+    </div>
+    <p class="exp-desc">
+      Started at Utkal Labs as an intern, collaborating with design, backend, and QA teams on live client projects in an Agile environment—a foundation that led to a full-time Trainee Software Engineer role.
+    </p>
   </div>
   </div><!-- /section-inner -->
 </section>
@@ -880,7 +902,7 @@
     <h2 class="section-title">Let's build something.</h2>
     <p>I'm open to new opportunities, collaborations, and interesting conversations. Drop me a line — I usually respond within a day.</p>
     <div class="contact-links">
-      <a href="mailto:anish.mohanta98@gmail.com" class="contact-link">
+      <a href="mailto:anish.mohanta98@gmail.com" id="emailLink" class="contact-link">
         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         Email
       </a>
@@ -924,6 +946,26 @@
     });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Email link: opens the default mail app via mailto:.
+  // If nothing responds (no mail app set up), fall back to Gmail compose in a new tab.
+  (function () {
+    var link = document.getElementById('emailLink');
+    if (!link) return;
+    link.addEventListener('click', function () {
+      var left = false;
+      function mark() { left = true; }
+      window.addEventListener('blur', mark, { once: true });
+      document.addEventListener('visibilitychange', mark, { once: true });
+      setTimeout(function () {
+        window.removeEventListener('blur', mark);
+        document.removeEventListener('visibilitychange', mark);
+        if (!left) {
+          window.open('https://mail.google.com/mail/?view=cm&fs=1&to=anish.mohanta98@gmail.com', '_blank', 'noopener');
+        }
+      }, 1500);
+    });
+  })();
 </script>
 </body>
 </html>
